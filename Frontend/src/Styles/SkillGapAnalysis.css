@@ -1,0 +1,205 @@
+/* src/Styles/SkillGapAnalysis.css */
+
+/* --- Global & Animation --- */
+body {
+    font-family: 'Inter', sans-serif;
+    color: #E0E0E0;
+    overflow-y: auto;
+    background-color: #0B021D;
+    scrollbar-color: #9D4EDD #110624;
+    scrollbar-width: thin;
+}
+body::-webkit-scrollbar { width: 10px; }
+body::-webkit-scrollbar-track { background: #110624; border-radius: 5px; }
+body::-webkit-scrollbar-thumb { background-color: #9D4EDD; border-radius: 5px; border: 2px solid #110624; }
+body::-webkit-scrollbar-thumb:hover { background-color: #B88BFA; }
+
+.live-background-canvas {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+    background: linear-gradient(-45deg, #0b021d, #1f0a40, #110624, #0b021d);
+    background-size: 400% 400%; animation: gradientBG 25s ease infinite;
+}
+@keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+/* --- Page & Container --- */
+.skill-gap-page {
+    display: flex; justify-content: center; align-items: flex-start;
+    min-height: 100vh; padding: 4rem 2rem;
+}
+
+.skill-gap-container {
+    position: relative; z-index: 2; width: 100%; max-width: 800px;
+    background-color: rgba(11, 2, 29, 0.85); border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px; padding: 2.5rem 3rem; backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); animation: fadeIn 0.8s ease-in-out;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- Header --- */
+.skill-gap-header { text-align: center; margin-bottom: 2.5rem; }
+.skill-gap-header h2 {
+    font-size: 2.5rem; font-weight: 800; margin-bottom: 0.75rem; color: #FFFFFF;
+    background: linear-gradient(90deg, #C77DFF, #56CFE1); -webkit-background-clip: text;
+    background-clip: text; -webkit-text-fill-color: transparent;
+}
+.skill-gap-header p { color: #A0A0B0; font-size: 1.1rem; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+/* --- Form Elements --- */
+.skill-gap-container label { display: block; font-weight: 600; margin-bottom: 0.75rem; color: #C77DFF; font-size: 0.95rem; }
+.skills-textarea, .domain-select {
+    width: 100%; background-color: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px; padding: 14px 18px; color: #FFFFFF; font-size: 1rem;
+    margin-bottom: 1.5rem; transition: all 0.3s ease; font-family: inherit;
+}
+.domain-select {
+    appearance: none; -webkit-appearance: none; -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23A0A0B0' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 1rem center; background-size: 1em; padding-right: 2.5rem;
+}
+.domain-select option, .domain-select optgroup { background-color: rgba(11, 2, 29, 0.95); color: #E0E0E0; }
+.domain-select optgroup { font-weight: bold; font-style: italic; color: #C77DFF; background-color: rgba(26, 15, 48, 0.9); }
+.domain-select option:hover { background-color: #7B2CBF; color: #FFFFFF; }
+.skills-textarea { min-height: 120px; resize: vertical; }
+.skills-textarea:focus, .domain-select:focus { outline: none; background-color: rgba(11, 2, 29, 0.5); border-color: #9D4EDD; box-shadow: 0 0 15px rgba(157, 78, 221, 0.6); }
+.skills-textarea:disabled { background-color: rgba(0,0,0,0.2); cursor: not-allowed; opacity: 0.7; }
+
+/* --- Buttons & Actions --- */
+.actions-footer { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+.analyze-btn, .return-btn { border: none; border-radius: 10px; padding: 16px 28px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+.analyze-btn { background-color: #7B2CBF; color: #FFFFFF; flex-grow: 1; }
+.analyze-btn:hover:not(:disabled) { background-color: #9D4EDD; transform: translateY(-3px); box-shadow: 0 4px 15px rgba(157, 78, 221, 0.4); }
+.return-btn { background-color: rgba(255, 255, 255, 0.05); color: #A0A0B0; border: 1px solid #4a3470; }
+.return-btn:hover:not(:disabled) { background-color: rgba(255, 255, 255, 0.1); border-color: #7a6c90; color: #E0E0E0; }
+.actions-footer button:disabled { background-color: #333 !important; color: #777 !important; border-color: #333 !important; cursor: not-allowed; transform: none !important; box-shadow: none !important; opacity: 0.7; }
+
+/* --- Analysis Results --- */
+.analysis-result { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.15); animation: fadeInResult 0.6s ease-out; }
+@keyframes fadeInResult { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.analysis-result h3 { text-align: center; font-size: 1.8rem; margin-bottom: 2.5rem; color: #FFFFFF; }
+.result-section { margin-bottom: 2.5rem; }
+.result-section h4 { font-size: 1.25rem; color: #E0E0E0; margin-bottom: 1.2rem; display: flex; align-items: center; border-bottom: 1px solid #4a3470; padding-bottom: 0.6rem; }
+.result-section h4:has(span.result-icon:contains("✅")) { color: #8AFF8A; border-bottom-color: rgba(138, 255, 138, 0.5);}
+.result-section h4:has(span.result-icon:contains("🎯")) { color: #ffca3a; border-bottom-color: rgba(255, 202, 58, 0.5);}
+.result-section h4:has(span.result-icon:contains("💡")) { color: #56CFE1; border-bottom-color: rgba(86, 207, 225, 0.5);}
+.result-icon { margin-right: 0.75rem; font-size: 1.4rem; display: inline-block; vertical-align: middle; }
+.missing-skills-container, .acquired-skills-container { display: flex; flex-wrap: wrap; gap: 0.75rem; padding-top: 0.5rem; }
+.skill-tag { color: white; padding: 0.5rem 1rem; border-radius: 15px; font-weight: 500; font-size: 0.9rem; transition: transform 0.2s ease, box-shadow 0.2s ease; border: 1px solid transparent; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); }
+.skill-tag:hover { transform: scale(1.05); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); }
+.skill-tag.acquired { background-color: rgba(42, 157, 143, 0.7); border-color: rgba(60, 206, 189, 0.7); }
+.skill-tag.missing { background-color: rgba(231, 111, 81, 0.7); border-color: rgba(244, 162, 97, 0.7); }
+.no-skills-message { font-style: italic; color: #8a8a9e; margin-left: 0.5rem; padding: 0.5rem 0; }
+.result-section ul { list-style: none; padding-left: 0; }
+.result-section li { background-color: rgba(255, 255, 255, 0.05); padding: 0.85rem 1.2rem; border-radius: 8px; margin-bottom: 0.75rem; border-left: 4px solid #56CFE1; line-height: 1.6; color: #C0C0D0; transition: background-color 0.2s ease, border-left-color 0.2s ease; }
+.result-section li:hover { background-color: rgba(86, 207, 225, 0.1); border-left-color: #7FFFeF; }
+
+/* --- Loading & Placeholders --- */
+.loading-spinner { text-align: center; margin-top: 2rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; color: #A0A0B0; min-height: 150px; justify-content: center; }
+.spinner { width: 50px; height: 50px; border: 5px solid rgba(255, 255, 255, 0.2); border-top-color: #9D4EDD; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error-message { background-color: rgba(255, 77, 109, 0.2); color: #ff4d6d; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; text-align: center; border: 1px solid rgba(255, 77, 109, 0.5); }
+
+/* --- Feedback Section Styles --- */
+.feedback-section.skill-gap-feedback {
+    margin-top: 3rem; padding: 2rem;
+    background-color: rgba(31, 17, 56, 0.6); border: 1px solid #4a3470;
+    border-radius: 12px; text-align: center;
+}
+.feedback-section.skill-gap-feedback h4 {
+    font-size: 1.1rem; color: #A0A0B0; margin-bottom: 1rem;
+    font-weight: 500; border-bottom: none; padding-bottom: 0;
+}
+.feedback-section.skill-gap-feedback .stars-container {
+    justify-content: center; margin-bottom: 1.5rem;
+}
+.feedback-comment { 
+    width: 100%; max-width: 500px; margin: 0 auto 1rem auto; display: block;
+    background-color: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px; padding: 12px 16px; color: #FFFFFF; font-size: 0.95rem;
+    resize: vertical; min-height: 60px; font-family: inherit;
+}
+.feedback-comment:focus { outline: none; border-color: #9D4EDD; box-shadow: 0 0 10px rgba(157, 78, 221, 0.5); }
+.feedback-comment:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.submit-feedback-btn { 
+    padding: 10px 20px; font-size: 0.95rem; font-weight: 600;
+    color: #0B021D; background-color: #8AFF8A; border: none; border-radius: 8px;
+    cursor: pointer; transition: all 0.2s ease;
+}
+.submit-feedback-btn:hover:not(:disabled) { background-color: #AFFFAD; transform: scale(1.05); }
+.submit-feedback-btn:disabled { background-color: #555; color: #999; cursor: not-allowed; opacity: 0.7; transform: none; }
+.feedback-thanks { margin-top: 1rem; color: #8AFF8A; font-weight: 500; font-style: italic; }
+
+
+/* --- *** NEW/UPDATED STYLES FOR CHART *** --- */
+.skill-chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 90%; /* A bit smaller than full width */
+  height: 300px; /* Give it a fixed height */
+  margin: 0 auto 2.5rem auto; /* Center it and add space below */
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+/* Make placeholder look similar */
+.no-analysis-placeholder {
+  position: relative;
+  width: 100%;
+  /* --- REMOVED: height: 300px; --- */
+  min-height: 200px; /* Use min-height instead */
+  margin: 0 auto 2.5rem auto;
+  display: flex;
+  flex-direction: column; /* Stack text */
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #7a6c90;
+  font-style: italic;
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px dashed #4a3470;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+/* --- NEW: Style for secondary placeholder text --- */
+.chart-placeholder-secondary {
+    font-size: 0.9rem;
+    color: #5a4c70;
+    margin-top: 0.5rem;
+}
+/* --- NEW: Style for strong tags in placeholder --- */
+.no-analysis-placeholder p {
+    color: #a0a0b0; /* Make main text a bit brighter */
+}
+.no-analysis-placeholder p strong {
+    color: #C77DFF; /* Highlight domain/numbers */
+    font-weight: 600;
+    font-style: normal;
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 600px) {
+    .skill-gap-page { padding: 2rem 1rem; }
+    .skill-gap-container { padding: 1.5rem; }
+    .skill-gap-header h2 { font-size: 2rem; }
+    .actions-footer { flex-direction: column; gap: 0.5rem; }
+    .analyze-btn, .return-btn { padding: 14px 20px; font-size: 1rem; }
+    .result-section h4 { font-size: 1.15rem; }
+    .skill-tag { font-size: 0.85rem; padding: 0.4rem 0.8rem; }
+    .result-section li { padding: 0.7rem 1rem; }
+    .feedback-section.skill-gap-feedback { padding: 1.5rem; } 
+
+    /* Chart responsive */
+    .skill-chart-container {
+        padding: 0.75rem;
+        height: 250px;
+        max-width: 100%;
+    }
+    .no-analysis-placeholder {
+        min-height: 150px; /* Adjust min-height */
+        font-size: 0.9rem;
+    }
+}

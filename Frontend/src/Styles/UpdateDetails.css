@@ -1,0 +1,174 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scrollbar-color: #9D4EDD #251245;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0B021D;
+  color: #E0E0E0;
+  overflow-y: auto; 
+  
+}
+
+.live-background-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1; 
+  background: linear-gradient(-45deg, #0b021d, #1f0a40, #110624, #0b021d);
+  background-size: 400% 400%;
+  animation: gradientBG 25s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.loading {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1.5rem;
+  color: #FFFFFF;
+}
+
+.update-details-container {
+  position: relative; 
+  z-index: 2;
+  width: 100%;
+  max-width: 700px; 
+  margin: 4rem auto; 
+  padding: 2.5rem 3rem;
+  background-color: rgba(11, 2, 29, 0.75); 
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: fadeIn 1s ease-in-out;
+}
+
+.update-details-container h2 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 2rem;
+  background: linear-gradient(90deg, #9D4EDD, #C77DFF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.update-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.update-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  color: #A0A0B0;
+  font-weight: 500;
+}
+
+.update-form input[type="text"],
+.update-form input[type="email"],
+.update-form input[type="date"],
+.update-form select {
+  margin-top: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 14px 18px;
+  color: #FFFFFF;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.update-form input::placeholder { color: #888; }
+
+.update-form input:focus,
+.update-form select:focus {
+  outline: none;
+  border-color: #9D4EDD;
+  box-shadow: 0 0 15px rgba(157, 78, 221, 0.6);
+}
+
+.update-form input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+.update-form input:read-only {
+  background-color: rgba(0, 0, 0, 0.2);
+  color: #999;
+  cursor: not-allowed;
+}
+
+.update-form input[type="file"] {
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+.update-form input[type="file"]::file-selector-button {
+  background-color: #56CFE1;
+  color: #0B021D;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.update-form input[type="file"]::file-selector-button:hover {
+  background-color: #48BFE3;
+}
+
+.save-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 16px 28px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 1.5rem;
+  background-color: #7B2CBF;
+  color: #FFFFFF;
+}
+
+.save-btn:hover {
+  background-color: #9D4EDD;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(157, 78, 221, 0.4);
+}
+
+.save-btn:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@keyframes fadeIn { 
+  from { opacity: 0; transform: translateY(20px); } 
+  to { opacity: 1; transform: translateY(0); } 
+}
+.update-form select option {
+  background-color: #1A0F30; /* A dark purple, matching your theme */
+  color: #E0E0E0; /* Light text for the options */
+}

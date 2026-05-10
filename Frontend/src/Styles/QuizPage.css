@@ -1,0 +1,460 @@
+/* src/Styles/QuizPage.css */
+
+body {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #0B021D;
+    color: #E0E0E0;
+    overflow-y: auto; 
+    overflow-x: hidden;
+}
+
+.live-background-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; 
+    background: linear-gradient(-45deg, #0b021d, #1f0a40, #110624, #0b021d);
+    background-size: 400% 400%;
+    animation: gradientBG 25s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- *** NEW: Confetti Canvas Styling *** --- */
+/* This positions the confetti canvas on top of everything */
+canvas[style*="position: fixed"] {
+    z-index: 1001 !important; /* Ensure confetti is on top */
+    pointer-events: none; /* Allow clicks to pass through */
+}
+/* ------------------------------------------ */
+.no-copy {
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none;     /* IE 10 and IE 11 */
+  user-select: none;         /* Standard syntax */
+}
+
+.quiz-container {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 4rem auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.quiz-header {
+    width: 100%;
+    text-align: center;
+    padding: 2rem;
+    background-color: rgba(11, 2, 29, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: fadeIn 1s ease-in-out;
+}
+
+.quiz-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, #9D4EDD, #C77DFF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.quiz-description {
+    font-size: 1.1rem;
+    color: #A0A0B0;
+}
+
+.feedback-card {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 300px;
+    color: #A0A0B0;
+    font-size: 1.2rem;
+    padding: 2.5rem;
+    background-color: rgba(11, 2, 29, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+.error-message {
+    color: #ff6b6b;
+    font-weight: 600;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255, 255, 255, 0.2);
+    border-top-color: #56CFE1;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.quiz-questions-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.quiz-question-card {
+    padding: 2rem;
+    background-color: rgba(11, 2, 29, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: fadeIn 1s ease-in-out 0.2s backwards;
+}
+
+.question-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: #E0E0E0;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.option-label:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: #9D4EDD;
+}
+
+.option-label input[type="radio"] {
+    margin-right: 12px;
+    accent-color: #56CFE1;
+    width: 18px;
+    height: 18px;
+}
+
+.option-label input[type="radio"]:checked + span {
+    color: #56CFE1;
+    font-weight: 600;
+}
+
+.short-answer-input,
+.coding-answer-input {
+    width: 100%;
+    min-height: 120px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+    resize: vertical;
+}
+
+.coding-answer-input {
+    font-family: 'Fira Code', monospace;
+    min-height: 200px;
+}
+
+.short-answer-input:focus,
+.coding-answer-input:focus {
+    outline: none;
+    border-color: #9D4EDD;
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.6);
+}
+
+.quiz-submit-btn {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 16px 28px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #7B2CBF;
+    color: #FFFFFF;
+}
+
+.quiz-submit-btn:hover {
+    background-color: #9D4EDD;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(157, 78, 221, 0.4);
+}
+
+.quiz-submit-btn:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.quiz-results-card {
+    width: 100%;
+    text-align: center;
+    padding: 2.5rem;
+    background-color: rgba(11, 2, 29, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.results-title {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+.results-title.passed { color: #56CFE1; }
+.results-title.failed { color: #ff6b6b; }
+
+.results-score {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+/* --- *** NEW: Consolation Animation *** --- */
+.consolation-animation {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #ff6b6b;
+    opacity: 0.7;
+    animation: pulse-animation 2s infinite ease-in-out;
+    margin-top: -1rem; /* Pull it closer to the title */
+    margin-bottom: 2rem; /* Space it out from score */
+}
+
+@keyframes pulse-animation {
+    0% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+}
+/* -------------------------------------- */
+
+
+.detailed-feedback {
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.feedback-item {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid;
+    border-radius: 4px;
+}
+.feedback-item.correct {
+    border-color: #56CFE1;
+    background-color: rgba(86, 207, 225, 0.1);
+}
+.feedback-item.incorrect {
+    border-color: #ff6b6b;
+    background-color: rgba(255, 107, 107, 0.1);
+}
+
+.feedback-question {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+.feedback-user-answer {
+    margin-bottom: 0.5rem;
+}
+.feedback-correct-answer {
+    font-style: italic;
+    color: #A0A0B0;
+}
+
+.quiz-btn {
+    border: 2px solid #A0A0B0;
+    color: #A0A0B0;
+    background-color: transparent;
+    border-radius: 10px;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.quiz-btn:hover {
+    background-color: #A0A0B0;
+    color: #0B021D;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .quiz-container {
+        margin: 2rem auto;
+        padding: 1rem;
+    }
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+    .quiz-header, .quiz-question-card, .quiz-results-card {
+        padding: 1.5rem;
+    }
+}
+
+/* ... (Keep existing styles) ... */
+
+/* --- Warning Overlay --- */
+.quiz-start-overlay {
+    width: 100%;
+    max-width: 600px;
+    padding: 3rem;
+    background-color: rgba(20, 10, 40, 0.95); /* Darker, focused background */
+    border: 2px solid #ffca3a; /* Warning Yellow */
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    animation: zoomIn 0.4s ease;
+}
+
+.warning-icon-container {
+    margin-bottom: 1.5rem;
+    animation: pulse-warning 2s infinite;
+}
+
+@keyframes pulse-warning {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+.quiz-start-overlay h2 {
+    color: #ffca3a;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.warning-text {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: #E0E0E0;
+}
+
+.rules-list {
+    text-align: left;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    list-style-type: none;
+}
+
+.rules-list li {
+    margin-bottom: 0.8rem;
+    color: #d0d0d0;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.rules-list li::before {
+    content: '⚠️';
+    position: absolute;
+    left: 0;
+    font-size: 0.9rem;
+}
+
+.start-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    background-color: #56CFE1; /* Cyan */
+    color: #0B021D;
+}
+.start-btn:hover {
+    background-color: #7FFFeF;
+    transform: translateY(-3px);
+}
+
+/* --- Violation Badge in Header --- */
+.violation-badge {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background-color: rgba(255, 77, 109, 0.2);
+    border: 1px solid #ff4d6d;
+    color: #ff4d6d;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* --- Termination Alert in Results --- */
+.termination-alert {
+    background-color: rgba(255, 77, 109, 0.15);
+    border: 2px solid #ff4d6d;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+.termination-alert h3 {
+    color: #ff4d6d;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+.termination-alert p {
+    color: #ffdce0;
+}
